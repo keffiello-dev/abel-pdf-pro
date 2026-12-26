@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+ xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+ xmlns:uap10="http://schemas.microsoft.com/appx/manifest/uap/windows10/10"
+ xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+ IgnorableNamespaces="uap uap10 rescap">
+ <Identity Name="AbelSoftware.ABELPDFPro" Publisher="CN=6750DE5E-40F0-406A-B7FA-D730F46F18D0" Version="5.6.1.0" ProcessorArchitecture="x64" />
+ <Properties><DisplayName>ABEL PDF Pro</DisplayName><PublisherDisplayName>Abel Software</PublisherDisplayName><Description>PDF's lezen, bewerken, samenvoegen en scans doorzoekbaar maken.</Description><Logo>Assets\StoreLogo.png</Logo></Properties>
+ <Resources><Resource Language="nl-NL" /></Resources>
+ <Dependencies><TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.28000.0" /></Dependencies>
+ <Applications><Application Id="ABELPDFPro" Executable="ABEL PDF Pro.exe" uap10:RuntimeBehavior="packagedClassicApp" uap10:TrustLevel="mediumIL">
+  <uap:VisualElements DisplayName="ABEL PDF Pro" Description="PDF's lezen, bewerken, samenvoegen en scans doorzoekbaar maken." Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" BackgroundColor="transparent">
+   <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" />
+  </uap:VisualElements>
+  <Extensions>
+   <uap:Extension Category="windows.fileTypeAssociation"><uap:FileTypeAssociation Name="pdf"><uap:DisplayName>PDF-document</uap:DisplayName><uap:SupportedFileTypes><uap:FileType ContentType="application/pdf">.pdf</uap:FileType></uap:SupportedFileTypes></uap:FileTypeAssociation></uap:Extension>
+  </Extensions>
+ </Application></Applications>
+ <Capabilities><rescap:Capability Name="runFullTrust" /></Capabilities>
+</Package>
