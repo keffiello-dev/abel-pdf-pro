@@ -1,0 +1,41 @@
+name: Windows build
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12.10'
+          architecture: x64
+      - name: Install pinned dependencies
+        run: python -m pip install -r broncode/requirements.txt -r build-requirements.txt
+      - name: Prepare OCR dependencies
+        if: ${{ contains(github.repository, 'abel-pdf-pro') }}
+        run: python scripts/prepare_ocr.py
+      - name: Test source
+        run: python scripts/test_pdf.py
+      - name: Build and verify Windows download
+        env:
+          SOURCE_COMMIT: ${{ github.sha }}
+        run: python scripts/build_windows.py
+      - name: Save unsigned download and provenance
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: abel-pdf-pro-windows-x64-unsigned
+          path: release/*
+          if-no-files-found: error
+          retention-days: 30
