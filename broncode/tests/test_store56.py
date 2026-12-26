@@ -36,7 +36,7 @@ class Store(unittest.TestCase):
         for part in ("AGPL-3.0", "PyMuPDF", "Tesseract", edition.SOURCE_URL, "GNU AFFERO GENERAL PUBLIC LICENSE"): self.assertIn(part, text)
         w.destroy()
     def test_links(self):
-        with patch("webbrowser.open", return_value=True) as o:
+        with patch("os.startfile" if os.name == 'nt' else "webbrowser.open", return_value=True) as o:
             edition.open_url(edition.PRIVACY_URL); o.assert_called_once_with("https://abeltjoelker.nl/abelpdf/privacy.html")
     def test_geen_cmd_in_meldingen(self):
         self.assertNotIn(".cmd", edition.missing_ocr())

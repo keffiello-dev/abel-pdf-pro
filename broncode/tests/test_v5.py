@@ -1,4 +1,4 @@
-import unittest, tempfile
+import unittest, tempfile, os
 from pathlib import Path
 import fitz
 from pdf_v5 import page_layout, scan_candidate, make_searchable
@@ -25,7 +25,7 @@ class UpgradeTests(unittest.TestCase):
         before=p.get_pixmap().samples
         with tempfile.TemporaryDirectory() as folder:
             out=Path(folder)/'out.pdf'
-            make_searchable(d.tobytes(),str(out),'C:/Program Files/Tesseract-OCR/tesseract.exe','eng')
+            make_searchable(d.tobytes(),str(out),os.environ.get('TESSERACT_CMD', 'C:/Program Files/Tesseract-OCR/tesseract.exe'),'eng')
             with fitz.open(out) as check:
                 self.assertEqual(len(check),1)
                 self.assertTrue(check[0].search_for('English'))
