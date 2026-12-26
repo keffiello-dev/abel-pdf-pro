@@ -9,3 +9,6 @@ dist/
 *.p12
 .env*
 !*.example
+
+broncode/ocr/
+release/
