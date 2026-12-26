@@ -1,0 +1,40 @@
+ABEL PDF Pro 5.6.1 - onderdelen van anderen / third-party components
+====================================================================
+
+ABEL PDF Pro: Copyright (C) 2026 Abel Tjoelker (Abel Software).
+Licentie: GNU Affero General Public License v3 of later. Zie LICENSE.txt.
+Broncode: map "broncode" naast dit bestand, en https://abeltjoelker.nl/abelpdf/
+
+Onderdeel               Licentie                       Broncode
+----------------------- ------------------------------ ------------------------------------------
+PyMuPDF 1.28.2 / MuPDF  AGPL-3.0                       https://github.com/pymupdf/PyMuPDF
+                                                       https://github.com/ArtifexSoftware/mupdf
+Python 3.12             PSF License                    https://github.com/python/cpython
+Tcl/Tk 8.6              Tcl/Tk License                 https://github.com/tcltk
+Pillow 12.3.0           MIT-CMU (HPND)                 https://github.com/python-pillow/Pillow
+pytesseract 0.3.13      Apache-2.0                     https://github.com/madmaze/pytesseract
+pywin32                 PSF License                    https://github.com/mhammond/pywin32
+PyInstaller 6.22.3      GPL-2.0 with bootloader exc.   https://github.com/pyinstaller/pyinstaller
+OpenSSL 3               Apache-2.0                     https://github.com/openssl/openssl
+
+Tekstherkenning (map _internal\ocr), Windows-uitgave van Tesseract OCR 5:
+Tesseract OCR           Apache-2.0                     https://github.com/tesseract-ocr/tesseract
+Taalbestanden nld/eng/osd Apache-2.0                   https://github.com/tesseract-ocr/tessdata_fast
+Leptonica               BSD-2-Clause                   https://github.com/DanBloomberg/leptonica
+Cairo, Pango, GLib, GObject, GIO, FriBidi, libintl, libiconv, libthai, libdatrie, Graphite2
+                        LGPL-2.1 of later (Cairo ook MPL-1.1)
+JBIG-KIT                GPL-2.0 of later
+HarfBuzz, Fontconfig, Pixman, libffi, Expat, Brotli, giflib, libdeflate
+                        MIT / X11
+FreeType                FreeType License / GPL-2.0
+ICU                     Unicode License
+libpng, zlib, libtiff, libjpeg-turbo, OpenJPEG, WebP, Zstandard, LZ4, libarchive, bzip2, PCRE2, LERC, libb2
+                        eigen open licenties (BSD-, zlib- of Apache-achtig, CC0)
+XZ Utils (liblzma)      0BSD / publiek domein
+GCC-runtime, winpthreads GPL-3.0 with GCC Runtime Library Exception; MIT
+Deze bibliotheken zijn ongewijzigde MinGW-w64/MSYS2-bestanden. Broncode: https://packages.msys2.org/
+
+De losse licentieteksten staan in de map "licenses".
+
+Source code: the complete source of ABEL PDF Pro is in the folder "broncode" next to this file and at
+https://abeltjoelker.nl/abelpdf/ . Questions: info@abeltjoelker.nl
